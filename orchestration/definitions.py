@@ -6,7 +6,7 @@ Asset graph (mirrors the medallion flow):
         v
     events_raw, hubspot_*, stripe_*          (Bronze: one asset per raw table)
         v
-    dbt assets (all 14 models + tests)       (Silver + Gold, via dagster-dbt)
+    dbt assets (all 16 models + tests)       (Silver + Gold, via dagster-dbt)
 
 Design notes:
 - One asset PER raw table: a CRM outage doesn't block event/billing loads, and the

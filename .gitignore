@@ -5,3 +5,11 @@ __pycache__/
 dbt/revlens/target/
 dbt/revlens/dbt_packages/
 .tmp_dagster_home*/
+
+# local/runtime artifacts
+.venv/
+logs/
+*.log
+.user.yml
+ai/triage_out/
+_to_delete/

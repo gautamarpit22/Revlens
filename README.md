@@ -13,7 +13,7 @@ production-grade AI features (evaluated NL→SQL copilot + AI data-quality triag
 ```
                           ┌─ BATCH ──────────────────────────────┐
   Simulator (stand-in     │  NDJSON -> load_duckdb.py            │
-  for Segment/HubSpot/    ├─ STREAMING ──────────────────────────┤     dbt (37 tests)
+  for Segment/HubSpot/    ├─ STREAMING ──────────────────────────┤     dbt (16 models, 21 tests)
   Stripe; deterministic,  │  producer -> Redpanda -> consumer    │  raw ─> staging ─> identity ─> marts
   chaos-injected)         │  (contract validation in-flight,     │  (Bronze)  (Silver)         (Gold)
                           │   dead-letter quarantine)            │
@@ -35,7 +35,9 @@ production-grade AI features (evaluated NL→SQL copilot + AI data-quality triag
 
 ## Copilot eval journey (the honest numbers)
 
-15-question golden set, result-equivalence grading (subset-tolerant), CI plumbing gate at 100%.
+15-question golden set, result-equivalence grading (subset-tolerant). A no-model `echo`
+backend replays the truth SQL through the full pipeline and must score 100% (a plumbing
+check, run locally; it is not wired into CI yet).
 Final: **14/15 (93%)** on free local models (llama3.1:8b), $0 spend.
 
 | stage | change | score |
@@ -82,7 +84,7 @@ export REVLENS_DB_PATH=$PWD/revlens.duckdb
 export DBT_PROFILES_DIR=$PWD/dbt/revlens/profiles
 make data                                   # 6 months of synthetic world (seed=42)
 python ingestion/load_duckdb.py             # bronze
-cd dbt/revlens && dbt deps && dbt build && dbt docs generate && cd ../..   # silver+gold, 37 tests
+cd dbt/revlens && dbt deps && dbt build && dbt docs generate && cd ../..   # silver+gold: 16 models, 21 tests
 
 # Orchestrated instead: dagster dev -f orchestration/definitions.py -> localhost:3000
 # Streaming: docker compose up -d; then stream_producer.py + stream_consumer.py
@@ -95,5 +97,5 @@ cd dbt/revlens && dbt deps && dbt build && dbt docs generate && cd ../..   # sil
 
 `data_simulator/` deterministic world - `contracts/` versioned event contracts -
 `ingestion/` batch loader + streaming producer/consumer + contract validator -
-`dbt/revlens/` models (staging/identity/marts) + 37 tests - `orchestration/` Dagster -
-`ai/` copilot, triage agent, evals, telemetry - `docs/` phase plan, Loom script
+`dbt/revlens/` 16 models (staging/identity/marts) + 21 data tests - `orchestration/` Dagster -
+`ai/` copilot, triage agent, evals, telemetry - `docs/` architecture diagram, phase plan

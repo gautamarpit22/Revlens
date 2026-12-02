@@ -6,7 +6,7 @@ export DBT_PROFILES_DIR=$PWD/dbt/revlens/profiles   # from repo root
 dagster dev -f orchestration/definitions.py
 ```
 Open http://localhost:3000 — Assets tab shows the full lineage graph
-(simulator -> 7 bronze tables -> 14 dbt models). Click "Materialize all".
+(simulator -> 7 bronze tables -> 16 dbt models). Click "Materialize all".
 
 ## Daily schedule
 `daily_0600` runs the whole graph at 06:00. In the UI: Overview -> Schedules -> toggle on.
