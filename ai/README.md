@@ -17,7 +17,7 @@ question -> [semantic context from dbt docs] -> LLM -> SQL
 ## Usage
 ```bash
 python ai/copilot.py "Which channel has the best conversion rate?"
-python ai/run_evals.py --backend echo       # pipeline health (CI)
+python ai/run_evals.py --backend echo       # pipeline health (no model needed)
 python ai/run_evals.py                      # real score with Ollama
 python ai/run_evals.py --backend anthropic  # headline score for README
 ```
@@ -25,8 +25,9 @@ python ai/run_evals.py --backend anthropic  # headline score for README
 ## Eval methodology
 15 golden questions in evals/golden_set.jsonl. Grading is RESULT equivalence
 (both SQLs execute; normalized results compared) — different-but-correct SQL passes,
-plausible-but-wrong fails. Accuracy gate in CI: >=60% or the run fails.
+plausible-but-wrong fails. The harness exits non-zero below 60% accuracy, so it can gate
+CI; it is not wired into the workflow yet.
 
-## Guardrails (tested in ai/test_guardrails — 7/7)
+## Guardrails (no automated tests yet)
 DDL/DML blocked · raw/staging tables blocked · multi-statement blocked ·
 CTEs allowed · auto LIMIT 1000 · read-only connection as defense-in-depth.

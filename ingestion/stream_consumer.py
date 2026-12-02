@@ -4,7 +4,7 @@ Pattern: micro-batch append. Poll messages, validate each against the event cont
 append valid ones to raw.events_raw and violations to raw.events_dead_letter_stream —
 same quarantine philosophy as batch, applied in-flight. Commits offsets AFTER the
 DuckDB append (at-least-once delivery; dedup on event_id in dbt makes it effectively
-exactly-once downstream — say exactly this in interviews).
+exactly-once downstream).
 
 Usage:  python ingestion/stream_consumer.py [--batch-size 200] [--timeout 60]
 """
